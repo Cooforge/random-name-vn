@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cooforge.github.io/random-name-vn/sitemap.xml
