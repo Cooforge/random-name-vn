@@ -1,0 +1,6 @@
+{
+  "name": "Tạo tên ngẫu nhiên Việt Nam",
+  "description": "Công cụ tạo tên ngẫu nhiên Việt Nam không trùng lặp từ danh sách TXT theo hàng dọc, hỗ trợ chọn 2–3 chữ, giới tính, họ tùy chọn, điều chỉnh tốc độ tên/s và xuất trọn bộ 3 file GitHub Pages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
