@@ -495,3 +495,37 @@ clearListBtn.addEventListener('click', () => {
 // Initial render
 updatePreview();
 updateStats();
+
+// ===== Trang báo mất kết nối =====
+const offlineFrame = document.createElement('iframe');
+offlineFrame.src = 'offline.html'; // tải sẵn khi còn mạng
+offlineFrame.title = 'Mất kết nối internet';
+offlineFrame.style.cssText =
+  'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9999;display:none';
+document.body.appendChild(offlineFrame);
+
+function setOfflineScreen(show) {
+  offlineFrame.style.display = show ? 'block' : 'none';
+  document.body.style.overflow = show ? 'hidden' : '';
+  document.querySelectorAll('.topbar, main, .footer').forEach((el) => {
+    el.inert = show;
+  });
+}
+
+function handleOffline() {
+  if (state.isRunning) stopRunning();
+  setOfflineScreen(true);
+}
+
+window.addEventListener('offline', handleOffline);
+window.addEventListener('online', () => setOfflineScreen(false));
+window.addEventListener('message', (event) => {
+  if (event.source === offlineFrame.contentWindow && event.data === 'net:close') {
+    setOfflineScreen(false);
+  }
+});
+if (!navigator.onLine) handleOffline();
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
