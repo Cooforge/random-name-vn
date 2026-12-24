@@ -69,7 +69,7 @@
     if (!(await isOnline())) {
       statusEl.textContent = 'Vẫn chưa có mạng, bạn thử lại sau nhé.';
     } else if (location.protocol === 'data:') {
-      statusEl.textContent = 'Đã có mạng lại, bạn mở trang cần xem nhé.';
+      location.replace('https://cooforge.github.io/random-name-vn/');
     } else if (embedded) {
       statusEl.textContent = '';
       parent.postMessage('net:close', '*');
