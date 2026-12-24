@@ -57,7 +57,7 @@
 
   async function isOnline() {
     if (!navigator.onLine) return false;
-    if (location.protocol === 'file:') return true;
+    if (location.protocol === 'file:' || location.protocol === 'data:') return true;
     try {
       await fetch('offline.html?ping=' + Date.now(), { method: 'HEAD', cache: 'no-store' });
       return true;
@@ -68,6 +68,8 @@
     statusEl.textContent = 'Đang kiểm tra…';
     if (!(await isOnline())) {
       statusEl.textContent = 'Vẫn chưa có mạng, bạn thử lại sau nhé.';
+    } else if (location.protocol === 'data:') {
+      statusEl.textContent = 'Đã có mạng lại, bạn mở trang cần xem nhé.';
     } else if (embedded) {
       statusEl.textContent = '';
       parent.postMessage('net:close', '*');

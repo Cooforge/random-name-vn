@@ -1,4 +1,4 @@
-const CACHE = 'offline-v1'; // đổi số này mỗi khi sửa offline.html
+const CACHE = 'offline-v2'; // đổi số này mỗi khi sửa offline.html
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
