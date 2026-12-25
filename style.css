@@ -81,10 +81,54 @@ body {
   text-overflow: ellipsis;
 }
 
+.topbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
 .topbar-meta {
   font-size: 0.8125rem;
   color: var(--ink-muted);
   white-space: nowrap;
+}
+
+.install-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+
+.install-btn:hover {
+  background: var(--accent-hover);
+}
+
+.install-btn:active {
+  transform: scale(0.98);
+}
+
+.install-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 /* Intro */

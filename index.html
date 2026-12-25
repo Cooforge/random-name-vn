@@ -4,17 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Create tên ngẫu nhiên Việt Nam</title>
+    <meta name="theme-color" content="#9F1239" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Create Tên" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
     <link
       rel="icon"
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23BE123C'/%3E%3Cstop offset='55%25' stop-color='%239F1239'/%3E%3Cstop offset='100%25' stop-color='%236D0E2B'/%3E%3C/linearGradient%3E%3ClinearGradient id='au' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FEF3C7'/%3E%3Cstop offset='50%25' stop-color='%23FCD34D'/%3E%3Cstop offset='100%25' stop-color='%23D97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='url(%23g)'/%3E%3Crect x='7' y='7' width='50' height='50' rx='11' fill='none' stroke='url(%23au)' stroke-width='1.8' stroke-opacity='0.9'/%3E%3Cpath d='M32 14C37.5 22 39 31.5 32 41C25 31.5 26.5 22 32 14Z' fill='%23FFF'/%3E%3Cpath d='M32 41C22.5 39 16 33.5 14 25.5C21.5 26.5 27.5 31.5 32 41Z' fill='%23FFE4E6'/%3E%3Cpath d='M32 41C41.5 39 48 33.5 50 25.5C42.5 26.5 36.5 31.5 32 41Z' fill='%23FFE4E6'/%3E%3Ccircle cx='32' cy='11.8' r='1.7' fill='%23FDE68A'/%3E%3Cpath d='M21 46.5C24.5 44.2 28.2 43.2 32 43.2C35.8 43.2 39.5 44.2 43 46.5' fill='none' stroke='url(%23au)' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='49.5' r='2' fill='url(%23au)'/%3E%3C/svg%3E"
     />
-    <link rel="canonical" href="https://cooforge.github.io/random-name-vn/" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta
       name="description"
       content="Create tên ngẫu nhiên Việt Nam không trùng lặp. Hỗ trợ chọn 2 hoặc 3 chữ, giới tính, họ tùy chọn và tốc độ tạo tên/s."
     />
+    <link rel="canonical" href="https://cooforge.github.io/random-name-vn/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="vi_VN" />
     <meta property="og:title" content="Create - Công cụ tạo tên ngẫu nhiên Việt Nam" />
@@ -23,9 +32,11 @@
       content="Tạo tên Việt Nam ngẫu nhiên miễn phí, chọn họ, giới tính, 2 hoặc 3 chữ và không trùng lặp."
     />
     <meta property="og:url" content="https://cooforge.github.io/random-name-vn/" />
+
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Create - Tạo tên ngẫu nhiên Việt Nam" />
     <meta name="twitter:description" content="Công cụ tạo tên Việt Nam miễn phí." />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -95,7 +106,33 @@
           </svg>
           <span class="brand-text">Create tên ngẫu nhiên Việt Nam</span>
         </a>
-        <div class="topbar-meta" id="wordSourceMeta">131 chữ · Không trùng lặp</div>
+        <div class="topbar-right">
+          <div class="topbar-meta" id="wordSourceMeta">131 chữ · Không trùng lặp</div>
+          <button
+            type="button"
+            id="pwaInstallBtn"
+            class="install-btn"
+            aria-label="Cài ứng dụng web"
+            hidden
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3v12" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 20h14" />
+            </svg>
+            <span>Cài ứng dụng</span>
+          </button>
+        </div>
       </div>
     </header>
 

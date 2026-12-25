@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="sealBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BE123C" />
+      <stop offset="55%" stop-color="#9F1239" />
+      <stop offset="100%" stop-color="#6D0E2B" />
+    </linearGradient>
+    <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7" />
+      <stop offset="50%" stop-color="#FCD34D" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+    <linearGradient id="petalIvory" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFE4E6" />
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="120" fill="url(#sealBg)" />
+  <rect x="56" y="56" width="400" height="400" rx="88" fill="none" stroke="url(#goldStroke)" stroke-width="12.8" stroke-opacity="0.88" />
+  <path d="M256 112C300 176 312 252 256 328C200 252 212 176 256 112Z" fill="url(#petalIvory)" />
+  <path d="M256 328C180 312 128 268 112 204C172 212 220 252 256 328Z" fill="url(#petalIvory)" fill-opacity="0.92" />
+  <path d="M256 328C332 312 384 268 400 204C340 212 292 252 256 328Z" fill="url(#petalIvory)" fill-opacity="0.92" />
+  <circle cx="256" cy="94.4" r="12.8" fill="#FDE68A" />
+  <path d="M168 372C196 353.6 225.6 345.6 256 345.6C286.4 345.6 316 353.6 344 372" fill="none" stroke="url(#goldStroke)" stroke-width="17.6" stroke-linecap="round" />
+  <circle cx="256" cy="396" r="16" fill="url(#goldStroke)" />
+</svg>

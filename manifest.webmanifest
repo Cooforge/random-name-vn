@@ -1,0 +1,49 @@
+{
+  "id": "./",
+  "name": "Create tên ngẫu nhiên Việt Nam",
+  "short_name": "Create Tên",
+  "description": "Tạo tên Việt Nam ngẫu nhiên miễn phí, chọn họ, giới tính, 2 hoặc 3 chữ và không trùng lặp.",
+  "lang": "vi",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "theme_color": "#9F1239",
+  "background_color": "#F6F7F9",
+  "categories": ["utilities", "productivity"],
+  "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://cooforge.github.io/random-name-vn/manifest.webmanifest"
+    }
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

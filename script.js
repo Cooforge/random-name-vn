@@ -496,36 +496,91 @@ clearListBtn.addEventListener('click', () => {
 updatePreview();
 updateStats();
 
-// ===== Trang báo mất kết nối =====
-const offlineFrame = document.createElement('iframe');
-offlineFrame.src = 'offline.html'; // tải sẵn khi còn mạng
-offlineFrame.title = 'Mất kết nối internet';
-offlineFrame.style.cssText =
-  'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9999;display:none';
-document.body.appendChild(offlineFrame);
+// ============================================================
+// WebAPK / PWA Install & Offline Service Worker (Zero-Leak UX)
+// ============================================================
+const pwaInstallBtn = document.getElementById('pwaInstallBtn');
+let deferredInstallPrompt = null;
 
-function setOfflineScreen(show) {
-  offlineFrame.style.display = show ? 'block' : 'none';
-  document.body.style.overflow = show ? 'hidden' : '';
-  document.querySelectorAll('.topbar, main, .footer').forEach((el) => {
-    el.inert = show;
+function isRunningAsInstalledApp() {
+  return (
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.matchMedia('(display-mode: fullscreen)').matches ||
+    window.matchMedia('(display-mode: minimal-ui)').matches ||
+    window.navigator.standalone === true
+  );
+}
+
+async function isWebApkInstalledOnDevice() {
+  if (isRunningAsInstalledApp()) return true;
+  if (typeof navigator.getInstalledRelatedApps !== 'function') return false;
+  try {
+    const related = await navigator.getInstalledRelatedApps();
+    return Array.isArray(related) && related.length > 0;
+  } catch {
+    return false;
+  }
+}
+
+function hideInstallButtonSilently() {
+  if (!pwaInstallBtn) return;
+  pwaInstallBtn.hidden = true;
+}
+
+async function syncInstallButton() {
+  if (!pwaInstallBtn) return;
+  const installed = await isWebApkInstalledOnDevice();
+  if (installed || !deferredInstallPrompt) {
+    hideInstallButtonSilently();
+    return;
+  }
+  pwaInstallBtn.hidden = false;
+}
+
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  syncInstallButton();
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  hideInstallButtonSilently();
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    syncInstallButton();
+  }
+});
+
+if (pwaInstallBtn) {
+  pwaInstallBtn.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) {
+      hideInstallButtonSilently();
+      return;
+    }
+    const promptEvent = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    hideInstallButtonSilently();
+    try {
+      await promptEvent.prompt();
+      await promptEvent.userChoice;
+    } catch {
+      // Ignore canceled/interrupted native prompts silently
+    }
   });
 }
 
-function handleOffline() {
-  if (state.isRunning) stopRunning();
-  setOfflineScreen(true);
-}
+// Initial silent check (never displays "already installed" badge/message)
+hideInstallButtonSilently();
+syncInstallButton();
 
-window.addEventListener('offline', handleOffline);
-window.addEventListener('online', () => setOfflineScreen(false));
-window.addEventListener('message', (event) => {
-  if (event.source === offlineFrame.contentWindow && event.data === 'net:close') {
-    setOfflineScreen(false);
-  }
-});
-if (!navigator.onLine) handleOffline();
-
+// Register real Service Worker on relative GitHub Pages scope
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {
+      // Fail silently in unsupported preview sandboxes
+    });
+  });
 }
