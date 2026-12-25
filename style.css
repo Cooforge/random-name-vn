@@ -81,54 +81,27 @@ body {
   text-overflow: ellipsis;
 }
 
-.topbar-right {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  flex-shrink: 0;
-}
-
 .topbar-meta {
   font-size: 0.8125rem;
   color: var(--ink-muted);
   white-space: nowrap;
 }
 
-.install-btn {
-  display: inline-flex;
+.topbar-actions {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 9px;
-  background: var(--accent);
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
+  gap: 16px;
   flex-shrink: 0;
-  transition: background-color 150ms ease, transform 120ms ease;
 }
 
-.install-btn:hover {
-  background: var(--accent-hover);
+.apk-btn {
+  gap: 8px;
+  text-decoration: none;
 }
 
-.install-btn:active {
-  transform: scale(0.98);
-}
-
-.install-btn:focus-visible {
+.apk-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-
-[hidden] {
-  display: none !important;
 }
 
 /* Intro */
@@ -628,45 +601,15 @@ body {
   }
 }
 
-/* Thanh thông báo có bản cập nhật Service Worker mới */
-.sw-update-bar {
-  position: fixed;
-  left: 50%;
-  bottom: 20px;
-  transform: translateX(-50%);
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: var(--ink);
-  color: #fff;
-  padding: 10px 14px 10px 18px;
-  border-radius: var(--radius-md);
-  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.28);
-  font-size: 13.5px;
-  max-width: calc(100vw - 32px);
-}
+/* Màn hình nhỏ: cho tên trang xuống dòng để đủ chỗ cho nút APK */
+@media (max-width: 520px) {
+  .topbar-inner {
+    gap: 12px;
+  }
 
-.sw-update-bar .btn-sm {
-  background: var(--accent);
-  color: #fff;
-  border: none;
-  white-space: nowrap;
-}
-
-.sw-update-bar .btn-sm:hover {
-  background: var(--accent-hover);
-}
-
-@media (max-width: 560px) {
-  .sw-update-bar {
-    flex-direction: column;
-    align-items: stretch;
-    text-align: center;
-    bottom: 12px;
-    left: 16px;
-    right: 16px;
-    transform: none;
-    max-width: none;
+  .brand-text {
+    white-space: normal;
+    font-size: 0.875rem;
+    line-height: 1.3;
   }
 }
