@@ -1,17 +1,17 @@
 {
-  "id": "./",
+  "id": "/random-name-vn/",
   "name": "Create tên ngẫu nhiên Việt Nam",
   "short_name": "Create Tên",
-  "description": "Tạo tên Việt Nam ngẫu nhiên miễn phí, chọn họ, giới tính, 2 hoặc 3 chữ và không trùng lặp.",
-  "lang": "vi",
-  "dir": "ltr",
+  "description": "Tạo tên ngẫu nhiên Việt Nam không trùng lặp. Hỗ trợ chọn 2 hoặc 3 chữ, giới tính, họ tùy chọn và tốc độ tạo tên/giây.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
-  "orientation": "portrait-primary",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "lang": "vi",
+  "dir": "ltr",
+  "background_color": "#f6f7f9",
   "theme_color": "#9F1239",
-  "background_color": "#F6F7F9",
   "categories": ["utilities", "productivity"],
   "prefer_related_applications": false,
   "related_applications": [
@@ -21,29 +21,25 @@
     }
   ],
   "icons": [
+    { "src": "./icons/icon-48.png", "sizes": "48x48", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-72.png", "sizes": "72x72", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-96.png", "sizes": "96x96", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-128.png", "sizes": "128x128", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-144.png", "sizes": "144x144", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-152.png", "sizes": "152x152", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-384.png", "sizes": "384x384", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
     {
-      "src": "./icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icons/icon-maskable-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "./icons/icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "name": "Tạo 1 tên",
+      "short_name": "Tạo tên",
+      "description": "Mở ứng dụng và tạo ngay một tên ngẫu nhiên",
+      "url": "./?action=generate-once",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

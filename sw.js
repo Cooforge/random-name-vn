@@ -1,16 +1,25 @@
-/* Service Worker cho Create tên ngẫu nhiên Việt Nam (GitHub Pages WebAPK / PWA) */
-const CACHE_VERSION = 'create-ten-vn-v1';
-const FONT_CACHE = 'create-ten-vn-fonts-v1';
+// Service Worker cho "Create tên ngẫu nhiên Việt Nam"
+// Mục đích: thỏa điều kiện cài đặt PWA thật (WebAPK) của Chrome/Android
+// (manifest hợp lệ + service worker có fetch handler) và cho phép mở
+// lại ứng dụng khi offline / mất mạng.
 
-const APP_SHELL_ASSETS = [
+const CACHE_VERSION = 'v1';
+const CACHE_NAME = `create-ten-vn-${CACHE_VERSION}`;
+
+const APP_SHELL = [
   './',
   './index.html',
   './style.css',
   './script.js',
-  './offline.html',
   './manifest.webmanifest',
-  './icons/icon.svg',
+  './icons/icon-48.png',
+  './icons/icon-72.png',
+  './icons/icon-96.png',
+  './icons/icon-128.png',
+  './icons/icon-144.png',
+  './icons/icon-152.png',
   './icons/icon-192.png',
+  './icons/icon-384.png',
   './icons/icon-512.png',
   './icons/icon-maskable-192.png',
   './icons/icon-maskable-512.png',
@@ -20,104 +29,93 @@ const APP_SHELL_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
-      .open(CACHE_VERSION)
-      .then((cache) => cache.addAll(APP_SHELL_ASSETS))
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(APP_SHELL))
       .then(() => self.skipWaiting())
+      .catch(() => {
+        // Không chặn cài đặt nếu một vài asset (vd. font ngoài) lỗi cache
+        return self.skipWaiting();
+      })
   );
 });
 
 self.addEventListener('activate', (event) => {
-  const allowedCaches = new Set([CACHE_VERSION, FONT_CACHE]);
   event.waitUntil(
     caches
       .keys()
       .then((keys) =>
         Promise.all(
-          keys.map((key) => {
-            if (!allowedCaches.has(key)) {
-              return caches.delete(key);
-            }
-            return Promise.resolve(false);
-          })
+          keys
+            .filter((key) => key.startsWith('create-ten-vn-') && key !== CACHE_NAME)
+            .map((key) => caches.delete(key))
         )
       )
       .then(() => self.clients.claim())
   );
 });
 
+function isAppShellRequest(request) {
+  const url = new URL(request.url);
+  return url.origin === self.location.origin;
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
 
-  const url = new URL(request.url);
-
-  // Google Fonts: cache-first with safe offline fallback
-  if (
-    url.origin === 'https://fonts.googleapis.com' ||
-    url.origin === 'https://fonts.gstatic.com'
-  ) {
-    event.respondWith(
-      caches.open(FONT_CACHE).then((cache) =>
-        cache.match(request).then((cached) => {
-          if (cached) return cached;
-          return fetch(request)
-            .then((response) => {
-              if (response && (response.status === 200 || response.type === 'opaque')) {
-                cache.put(request, response.clone());
-              }
-              return response;
-            })
-            .catch(() => cached || Response.error());
-        })
-      )
-    );
-    return;
-  }
-
-  // Only handle same-origin requests below
-  if (url.origin !== self.location.origin) return;
-
-  // Navigation requests: network-first -> cached index.html -> offline.html
+  // Điều hướng trang (mở app / F5): network-first, rơi về cache khi offline
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_VERSION).then((cache) => {
-              cache.put('./index.html', copy);
-            });
-          }
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
           return response;
         })
-        .catch(() =>
-          caches.open(CACHE_VERSION).then((cache) =>
-            cache.match(request).then(
-              (exact) =>
-                exact ||
-                cache.match('./index.html').then((shell) => shell || cache.match('./offline.html'))
-            )
-          )
-        )
+        .catch(() => caches.match('./index.html'))
     );
     return;
   }
 
-  // Static same-origin assets: cache-first with background refresh
-  event.respondWith(
-    caches.open(CACHE_VERSION).then((cache) =>
-      cache.match(request).then((cached) => {
-        const networkPromise = fetch(request)
+  // Tài nguyên cùng origin (css/js/icon/manifest): cache-first, cập nhật nền
+  if (isAppShellRequest(request)) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        const network = fetch(request)
           .then((response) => {
-            if (response && response.status === 200) {
-              cache.put(request, response.clone());
+            if (response && response.ok) {
+              const copy = response.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
             }
             return response;
           })
           .catch(() => cached);
-
-        return cached || networkPromise;
+        return cached || network;
       })
-    )
+    );
+    return;
+  }
+
+  // Font / tài nguyên bên ngoài (Google Fonts, ...): stale-while-revalidate
+  event.respondWith(
+    caches.match(request).then((cached) => {
+      const network = fetch(request)
+        .then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => cached);
+      return cached || network;
+    })
   );
+});
+
+// Cho phép trang yêu cầu kích hoạt bản service worker mới ngay lập tức
+self.addEventListener('message', (event) => {
+  if (event.data === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });

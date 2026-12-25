@@ -577,10 +577,57 @@ hideInstallButtonSilently();
 syncInstallButton();
 
 // Register real Service Worker on relative GitHub Pages scope
+const swUpdateBar = document.getElementById('swUpdateBar');
+const swUpdateReloadBtn = document.getElementById('swUpdateReloadBtn');
+let swWaiting = null;
+let swReloadRequested = false;
+
+function showUpdateBar(registration) {
+  swWaiting = registration.waiting;
+  if (swUpdateBar) swUpdateBar.hidden = false;
+}
+
+if (swUpdateReloadBtn) {
+  swUpdateReloadBtn.addEventListener('click', () => {
+    if (swWaiting) swWaiting.postMessage('SKIP_WAITING');
+    if (swUpdateBar) swUpdateBar.hidden = true;
+  });
+}
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {
-      // Fail silently in unsupported preview sandboxes
+    navigator.serviceWorker
+      .register('./sw.js', { scope: './' })
+      .then((registration) => {
+        if (registration.waiting && registration.active) {
+          showUpdateBar(registration);
+        }
+        registration.addEventListener('updatefound', () => {
+          const installing = registration.installing;
+          if (!installing) return;
+          installing.addEventListener('statechange', () => {
+            if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+              showUpdateBar(registration);
+            }
+          });
+        });
+      })
+      .catch(() => {
+        // Fail silently in unsupported preview sandboxes
+      });
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (swReloadRequested) return;
+      swReloadRequested = true;
+      window.location.reload();
     });
   });
 }
+
+// Hỗ trợ "App Shortcut" khai báo trong manifest (nhấn giữ icon ứng dụng)
+(function runShortcutAction() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('action') === 'generate-once') {
+    generateOnceBtn.click();
+  }
+})();
